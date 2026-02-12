@@ -1,0 +1,774 @@
+@import url('https://fonts.googleapis.com/css2?family=Georama:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+@import 'tailwindcss';
+
+@theme {
+  --font-georama: 'Georama', sans-serif;
+  --font-roboto: 'Roboto Mono', monospace;
+  --color-dark-blue: #08194a;
+  --color-red-500: #ee0d09;
+}
+
+body {
+  overflow-x: hidden;
+  @apply font-georama;
+}
+
+@utility flex-between {
+  @apply flex justify-between items-center;
+}
+
+@utility flex-center {
+  @apply flex items-center justify-center;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-roboto;
+  }
+}
+
+@layer components {
+  /* 
+  Reusable Hero Component
+  Used on: Home page & About page
+  Purpose: Displays hero image, and description section
+*/
+  .hero {
+    @apply w-full relative;
+
+    img {
+      @apply object-contain w-full;
+    }
+    .content {
+      @apply absolute lg:top-10 max-lg:top-5  max-sm:top-1 max-[460px]:w-full max-[460px]:left-0 max-w-237.5 mx-50 max-lg:mx-10 max-lg:max-w-full max-[460px]:-top-1!;
+
+      h1 {
+        @apply text-2xl text-white md:text-5xl font-bold py-4 max-[460px]:text-2xl max-[361px]:text-lg max-[321px]:text-base max-[321px]:py-1 max-lg:py-2 max-sm:py-0 max-sm:pt-2 font-georama;
+      }
+
+      ol {
+        @apply flex items-center text-white font-medium pb-1 font-georama max-[460px]:pb-2;
+
+        li {
+          a {
+            @apply text-red-500;
+          }
+        }
+      }
+    }
+  }
+
+  /* 
+  Reusable Workshop Component
+  Used on: Home page & About page
+  Purpose: Displays workshop image, stats card, and description section
+*/
+  .workshop {
+    @apply max-w-237.5 mx-auto md:mt-0 max-lg:mx-10 mt-20 max-[460px]:mt-10 lg:mt-10 max-lg:max-w-full;
+
+    .left-side {
+      @apply flex gap-1.5 justify-center relative;
+
+      img {
+        @apply h-107.5 max-[460px]:h-60 object-contain;
+      }
+
+      .left-card {
+        @apply bg-white py-4 px-2 shadow-2xl w-30 max-[460px]:w-26 text-center absolute -bottom-6 -right-10 md:bottom-3;
+
+        h1 {
+          @apply text-6xl font-bold text-red-500 max-[460px]:text-4xl;
+        }
+        p {
+          @apply text-red-500 font-medium leading-4.5;
+        }
+      }
+    }
+
+    .right-side {
+      @apply md:w-150 mt-10;
+
+      h5 {
+        @apply text-lg font-medium pb-1 text-dark-blue;
+      }
+
+      h2 {
+        @apply md:text-3xl pb-1 font-bold text-dark-blue text-2xl max-[460px]:text-xl whitespace-normal;
+      }
+
+      p {
+        @apply text-gray-700 font-medium text-[14px];
+      }
+
+      a {
+        @apply bg-red-500 text-white py-2 px-4 mt-4 inline-flex items-center gap-4 hover:bg-dark-blue transition-all duration-300;
+
+        span {
+          @apply text-base font-medium;
+        }
+      }
+    }
+  }
+
+  /* 
+  Reusable Why choose us Component
+  Used on: Home page & About page
+  Purpose: Displays why choose us image, and description section
+*/
+  .why-us {
+    @apply bg-white max-w-237.5 mx-auto max-lg:max-w-full max-lg:mx-10 py-16;
+    & > div {
+      @apply flex gap-8 max-lg:flex-col max-lg:items-center;
+
+      h2 {
+        @apply text-2xl pb-4 font-bold text-dark-blue;
+
+        span {
+          @apply inline-block w-12 h-0.5 bg-red-500;
+        }
+      }
+
+      .left-side {
+        @apply lg:w-105;
+
+        .text {
+          @apply pb-8 text-sm font-medium text-gray-500;
+        }
+
+        ul {
+          li {
+            @apply flex items-center gap-8 py-4 border-b border-b-gray-200;
+
+            img {
+              @apply w-10.25;
+            }
+
+            p {
+              @apply text-dark-blue text-lg font-medium;
+            }
+          }
+        }
+      }
+
+      .right-side {
+        div {
+          @apply min-[560px]:flex gap-4 items-center;
+
+          & > img {
+            @apply max-[560px]:w-full;
+          }
+
+          ul {
+            @apply max-[560px]:pt-5;
+
+            li {
+              @apply flex items-center gap-2 max-[460px]:py-1 py-2;
+
+              p {
+                @apply text-sm font-medium text-dark-blue;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* 
+  Reusable Leadership Component
+  Used on: Home page & About page
+  Purpose: Displays leadership image, interactive button and description section
+*/
+  .leadership {
+    @apply relative bg-cover bg-[url('./assets/images/banner/banner.png')] bg-center w-full md:h-[50vh];
+
+    .content {
+      @apply text-white max-[460px]:w-full  max-[460px]:px-4 py-6 md:ml-50 max-[460px]:ml-0! max-sm:ml-10;
+
+      p {
+        @apply text-white pr-2 font-medium text-lg max-[460px]:text-base max-[361px]:text-sm;
+
+        span {
+          &:nth-child(2) {
+            @apply w-14 h-0.5 bg-red-500 inline-block ml-2;
+          }
+        }
+      }
+
+      h1 {
+        @apply text-3xl md:text-5xl font-bold py-4 max-[460px]:text-2xl max-[460px]:py-2 max-[361px]:text-lg;
+      }
+
+      .link {
+        @apply flex items-center pt-2 gap-4;
+
+        button {
+          @apply rounded-full bg-red-500 flex-center py-2 px-4 cursor-pointer  size-15;
+
+          img {
+            @apply size-10;
+          }
+        }
+        span {
+          @apply text-left text-sm font-medium uppercase;
+        }
+
+        a {
+          @apply md:text-lg text-base font-medium;
+        }
+      }
+    }
+  }
+
+  /* 
+  Reusable Appointment Component
+  Used on: Home page & About page
+  Purpose: Displays appointment title, contact info section
+*/
+  .appointment-cta {
+    @apply max-w-237.5 mx-auto max-lg:max-w-full max-lg:mx-10 mt-10;
+
+    .appointment-container {
+      @apply bg-red-500 lg:p-10 p-5 flex items-center justify-between text-white max-md:flex-col max-md:gap-5;
+
+      h4 {
+        @apply text-base lg:text-xl font-bold pb-1 text-center max-md:pb-2;
+      }
+
+      p {
+        @apply text-[12px] font-medium text-center;
+      }
+
+      .phone-number {
+        @apply lg:text-3xl font-bold font-georama text-lg max-md:text-2xl;
+      }
+      .btn {
+        @apply text-dark-blue bg-white flex items-center justify-center gap-2 py-3 px-4  lg:text-sm text-[12px] font-bold hover:bg-dark-blue hover:text-white transition-all duration-300 rounded-md uppercase;
+      }
+    }
+  }
+
+  /* 
+  Reusable Services Component
+  Used on: Home page & Service Page
+  Purpose: Displays services title, description and services grid section
+*/
+  .services {
+    @apply mt-10 bg-gray-100 py-20;
+
+    .service-container {
+      @apply max-w-237.5 mx-auto max-lg:max-w-full max-lg:mx-10;
+
+      h1 {
+        @apply text-3xl max-md:text-2xl text-dark-blue font-bold pb-4 flex items-center gap-3;
+
+        span {
+          @apply w-10 h-0.5 bg-red-500 mt-5;
+        }
+      }
+
+      .text {
+        @apply text-sm font-medium text-gray-600 pb-8;
+      }
+
+      .grid {
+        @apply grid grid-cols-3 items-center justify-center gap-4 max-lg:grid-cols-2 max-md:grid-cols-1;
+
+        p {
+          @apply text-[14px] font-medium text-gray-800;
+        }
+
+        h4 {
+          @apply text-lg font-medium text-dark-blue;
+        }
+
+        div {
+          a {
+            @apply text-red-500 uppercase font-medium text-[14px] hover:text-red-600;
+          }
+        }
+      }
+    }
+  }
+}
+
+@layer base {
+  /* ============== Header Style Start ============== */
+  header {
+    @apply bg-white text-black w-full shadow-md font-roboto;
+    .header-top {
+      @apply bg-dark-blue text-white pr-6 flex-between;
+    }
+    .text {
+      @apply bg-red-500 py-3 px-8 text-white text-lg max-md:w-screen;
+    }
+
+    .working-hour {
+      @apply max-md:hidden text-white text-lg py-3 px-8;
+    }
+
+    nav {
+      @apply flex-between px-8 py-5 max-md:pt-0 max-md:pr-0 relative;
+
+      img {
+        @apply w-38 max-md:pt-5 max-md:w-24;
+      }
+
+      div {
+        @apply flex items-center gap-2 max-md:block max-md:bg-dark-blue max-md:w-[50vw] max-md:h-[78vh] max-md:text-white max-md:p-6 text-center max-md:absolute top-0 max-md:mt-23 z-10 max-md:transition-all max-md:duration-500;
+
+        ul {
+          @apply flex items-center gap-4 max-md:block;
+        }
+
+        .border-right {
+          @apply h-6 w-px bg-gray-900 mx-3 max-md:hidden;
+        }
+      }
+
+      button {
+        @apply bg-red-500 py-2 px-4 text-white font-medium text-lg cursor-pointer hover:bg-dark-blue transition-all duration-300 max-md:mt-5 max-md:w-full max-md:hover:bg-white max-md:hover:text-dark-blue;
+      }
+
+      .icon {
+        @apply md:hidden cursor-pointer max-md:mt-5 max-md:mr-6;
+      }
+    }
+  }
+
+  /* ============== Header Style End ============== */
+
+  /* ============== Home Style Start ============== */
+
+  .home {
+    /* Hero Section */
+    .home-hero {
+      @apply relative w-full;
+
+      .content {
+        @apply w-110 text-white absolute lg:top-40 lg:left-51 left-10 top-8 max-[460px]:top-2 max-[460px]:w-full max-[460px]:left-0 max-[460px]:px-4;
+
+        p {
+          @apply text-white pr-2 font-medium text-lg max-[460px]:text-base max-[361px]:text-sm;
+
+          span {
+            &:nth-child(2) {
+              @apply w-14 h-0.5 bg-red-500 inline-block ml-2;
+            }
+          }
+        }
+
+        h1 {
+          @apply text-3xl md:text-5xl font-bold py-4 max-[460px]:text-2xl max-[460px]:py-2 max-[361px]:text-lg max-[321px]:text-base max-[321px]:py-1;
+        }
+
+        .link {
+          @apply rounded-md bg-red-500 flex-center py-2 px-4 hover:text-red-500 hover:bg-white transition-all duration-300 mt-2 w-50 max-[460px]:mt-0 max-[460px]:w-38 max-[321px]:text-[12px];
+
+          a {
+            @apply md:text-lg text-base font-medium;
+          }
+        }
+      }
+    }
+
+    /* Quality services section */
+    .quality-service {
+      @apply bg-gray-100;
+
+      .quality__service_container {
+        @apply grid md:grid-cols-2 items-center  max-lg:max-w-full bg-red-500;
+
+        .quality__service_left-side {
+          @apply text-white p-5 w-168.5 md:pl-48.5 max-md:mx-10 max-sm:mx-5 max-md:w-full max-md:pl-0;
+
+          h3 {
+            @apply pb-4 pt-5 text-2xl font-bold  max-sm:px-4;
+          }
+
+          p {
+            @apply text-base font-medium max-sm:px-4;
+          }
+        }
+      }
+
+      .quality__service_right-side {
+        img {
+          @apply object-contain w-228.5;
+        }
+      }
+    }
+  }
+
+  /* ============== Home Style End ============== */
+
+  /* ============== About Style Start ============== */
+  .about {
+    .mechanicExpertise {
+      @apply max-w-237.5 mx-auto max-lg:max-w-full max-lg:mx-10 lg:pt-15 pt-10 flex max-lg:flex-col items-center gap-9;
+
+      .left-side {
+        @apply lg:w-167.5;
+
+        h3 {
+          @apply text-3xl font-bold pb-3 text-dark-blue;
+        }
+
+        p {
+          @apply text-gray-500 text-sm font-medium pb-4 leading-6.5;
+        }
+      }
+
+      img {
+        @apply object-cover;
+      }
+    }
+  }
+  /* ============== About Style End ============== */
+
+  /* ============== Contact Style Start ============== */
+  .contact {
+    .address {
+      @apply max-w-237.5 mx-auto max-lg:max-w-full max-lg:mx-10 pt-20;
+
+      & > div {
+        @apply flex max-md:flex-col gap-20  justify-center items-center;
+
+        h1 {
+          @apply text-2xl font-medium text-dark-blue pb-4;
+        }
+
+        p {
+          @apply text-base font-medium pb-4 text-gray-500;
+        }
+
+        div {
+          div {
+            h4 {
+              @apply text-lg pb-1 font-medium text-dark-blue;
+            }
+
+            p {
+              @apply text-base font-medium text-gray-500;
+            }
+          }
+        }
+      }
+    }
+  }
+  /* ============== Contact Style End ============== */
+
+  /* ============== Login /Signup Style Start ============== */
+  .auth-page {
+    @apply min-h-screen flex items-center justify-center bg-gray-100 px-4;
+
+    .auth-card {
+      @apply w-full max-w-md bg-white rounded-2xl shadow-xl p-8 my-10;
+
+      h2 {
+        @apply text-2xl font-bold text-gray-900;
+      }
+
+      .auth-social-btn {
+        @apply mb-3 flex gap-2 items-center justify-center;
+
+        button {
+          @apply w-full flex items-center justify-center gap-3 border border-gray-300 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 transition;
+
+          img {
+            @apply size-5;
+          }
+        }
+      }
+
+      .auth-divider {
+        @apply flex items-center my-6;
+        div {
+          @apply flex-1 h-px bg-gray-300;
+        }
+
+        span {
+          @apply px-3 text-xs text-gray-500 uppercase;
+        }
+      }
+
+      form {
+        @apply space-y-4;
+        label {
+          @apply block text-sm font-medium text-gray-700 mb-1;
+        }
+
+        input {
+          @apply w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none;
+        }
+
+        .icon {
+          @apply absolute top-1/2 right-3 cursor-pointer;
+        }
+        .submit {
+          @apply w-full bg-dark-blue text-white py-2.5 rounded-lg font-medium hover:bg-dark-blue/90 transition cursor-pointer;
+        }
+      }
+
+      .auth-terms {
+        @apply text-xs text-gray-500 text-center mt-4;
+      }
+
+      .auth-footer {
+        @apply text-center text-sm text-gray-600 mt-6;
+      }
+    }
+  }
+  /* ============== Login /Signup Style End ============== */
+
+  /* ============== Admin Layout Style start ============== */
+  .layout {
+    @apply w-screen flex gap-0 bg-[#F6F5F8];
+
+    /* Sidebar */
+
+    .admin-sidebar {
+      @apply w-[25%] relative transition-all duration-500  ease-in-out;
+
+      .admin-sidebar-content {
+        @apply bg-[#232B48] h-full w-full transition-all duration-700;
+
+        div {
+          @apply bg-[#1E2331] py-4.5 px-3;
+
+          h2 {
+            @apply text-gray-500 uppercase text-lg md:text-2xl font-bold;
+          }
+        }
+      }
+
+      .collapse-icon {
+        @apply absolute top-5 cursor-pointer -right-10 max-lg:-right-8 block md:hidden mr-2;
+      }
+    }
+
+    /* dashboard */
+    .admin-dashboard {
+      @apply my-15 w-full mx-auto pr-5;
+
+      p {
+        @apply text-sm font-medium text-gray-700 pb-8;
+      }
+
+      ul {
+        @apply grid lg:grid-cols-3 md:grid-cols-2 items-center  gap-5;
+
+        li {
+          @apply bg-white p-4 border-b-3 rounded-md border-red-500;
+
+          h5 {
+            @apply uppercase text-dark-blue/80 text-sm font-medium;
+          }
+
+          h2 {
+            @apply text-xl font-bold text-dark-blue pb-12;
+          }
+
+          div {
+            @apply flex items-center justify-between;
+
+            a {
+              @apply text-blue-600 hover:text-blue-400 font-medium text-base transition-all duration-300;
+            }
+          }
+        }
+      }
+    }
+
+    /* Orders */
+    .order {
+      @apply w-[95%] mx-auto mb-4;
+
+      div {
+        @apply mt-3;
+
+        table {
+          @apply w-full border-collapse text-left border border-gray-300;
+
+          thead {
+            @apply border border-gray-300;
+
+            tr {
+              @apply border border-gray-300;
+
+              th {
+                @apply border border-gray-300 text-sm max-lg:text-[12px] max-lg:pl-2 font-medium text-gray-700 py-2 pl-5;
+              }
+            }
+          }
+
+          tbody {
+            @apply border border-gray-300;
+
+            tr {
+              @apply border border-gray-300 odd:bg-[#ECEDEF];
+
+              td {
+                @apply text-sm max-lg:text-[12px] border border-gray-300 max-lg:px-1 py-2 px-3 text-gray-700;
+
+                strong {
+                  @apply block text-sm max-lg:text-[12px] font-bold pb-1;
+                }
+                span {
+                  @apply block text-sm max-lg:text-[12px] font-normal text-gray-700 pb-1;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    /* New Order */
+    .new-order {
+      @apply w-[95%] mx-auto;
+
+      div {
+        @apply w-full flex items-center justify-center relative;
+
+        input {
+          @apply w-full block rounded-md border-0 py-4 text-sm outline-none bg-white ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 text-gray-600 font-medium focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:leading-6 px-3;
+        }
+
+        .icon {
+          @apply absolute right-4 text-gray-400 size-5 cursor-pointer;
+        }
+
+        a {
+          @apply text-white text-base font-medium bg-red-500 hover:bg-dark-blue transition-all duration-300 p-2 px-4 text-center mt-4 inline-block;
+        }
+      }
+    }
+
+    /* New Employee */
+    .new-employee {
+      @apply mb-20 ml-10;
+
+      form {
+        @apply w-[50%] mt-5;
+
+        input,
+        select {
+          @apply bg-white border border-gray-300 block mb-5 w-full px-5 py-2.5 text-sm font-medium text-gray-900 focus:ring-blue-500 focus:border-blue-500 outline-none italic;
+        }
+
+        span {
+          @apply h-10 py-4 w-5 bg-gray-200 block border border-gray-300 border-l-0;
+        }
+
+        button {
+          @apply text-white text-base font-medium bg-red-500 hover:bg-dark-blue transition-all duration-300 p-2 px-4 text-center mt-4 inline-block cursor-pointer;
+        }
+      }
+    }
+
+    /* Employees */
+
+    .employee {
+      @apply w-[95%] mx-auto mb-4;
+
+      table {
+        @apply w-full border-collapse text-left border border-gray-300 mt-5;
+
+        thead {
+          @apply border border-gray-300;
+
+          tr {
+            @apply border border-gray-300 text-center;
+
+            th {
+              @apply border border-gray-300 text-sm max-lg:text-[12px] max-lg:pl-2 font-medium text-gray-700 py-2 px-4;
+            }
+          }
+        }
+
+        tbody {
+          @apply border border-gray-300;
+
+          tr {
+            @apply border border-gray-300 odd:bg-[#ECEDEF] text-center;
+
+            td {
+              @apply text-sm max-lg:text-[12px] border border-gray-300 max-lg:px-1 py-2 px-3 text-gray-700;
+            }
+          }
+        }
+      }
+    }
+  }
+  /* ============== Admin Layout Style End ============== */
+
+  /* ============== Footer Style Start ============== */
+  footer {
+    @apply bg-dark-blue text-white pb-5 mt-10;
+
+    .footer-container {
+      @apply border-b-2 border-b-[#1e294a] max-md:pr-4;
+
+      .grid {
+        @apply max-w-[75vw] max-md:max-w-[100vw] mx-auto grid max-[400px]:grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-3 justify-between max-md:pl-8 font-roboto;
+
+        div {
+          @apply border-r-2 border-r-[#1e294a] px-5;
+
+          .icon {
+            @apply text-red-500 size-9 mt-8;
+          }
+
+          p {
+            @apply text-lg py-2 text-wrap pb-4 max-[321px]:text-base;
+          }
+        }
+      }
+    }
+
+    .footer-link {
+      @apply max-w-[85vw] max-md:max-w-[80vw] mx-auto mt-10 flex flex-wrap gap-5 justify-between items-start pb-6 max-md:text-center max-md:justify-center;
+
+      .text {
+        @apply text-base md:w-[33%] font-medium text-[#b2b9c5] pb-6;
+      }
+
+      h3 {
+        @apply text-xl font-bold pb-4;
+      }
+
+      ul {
+        a {
+          @apply text-[#b2b9c5] hover:text-white transition-all duration-300 font-medium;
+        }
+      }
+
+      .social-links {
+        p {
+          @apply pb-5 text-[#b2b9c5] text-base font-medium;
+        }
+
+        ul {
+          @apply flex gap-3 items-center;
+
+          li {
+            @apply size-10 border border-gray-200 rounded-full flex items-center cursor-pointer justify-center hover:bg-red-500 transition-all duration-500;
+          }
+        }
+      }
+    }
+
+    .copyright-text {
+      @apply text-center font-medium text-[#b2b9c5] pt-6 border-t border-t-[#1e294a] font-roboto;
+    }
+  }
+
+  /* ============== Footer Style End ============== */
+}
